@@ -53,16 +53,28 @@ async function step() {
     }
     if (state === 1) {
       $('go').disabled = true; say('Confirm in your wallet… / در کیف پول تأیید کنید…');
+      const me = await signer.getAddress();
       const f = new ethers.ContractFactory(ART.abi, ART.bytecode, signer);
-      const c = await f.deploy(A.token, A.owner, A.oracle); say('Waiting for the network… / منتظر شبکه…');
-      await c.waitForDeployment(); const addr = await c.getAddress();
+      const data = (await f.getDeployTransaction(A.token, A.owner, A.oracle)).data;
+      const est = await provider.estimateGas({ from: me, data });
+      const gas = '0x' + (est * 13n / 10n).toString(16);
+      const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: me, data, gas }] });
+      say('Sent. Waiting for the network… / ارسال شد، منتظر شبکه…\n' + hash); $('info').firstChild.style.whiteSpace = 'pre-wrap'; $('info').firstChild.style.wordBreak = 'break-all';
+      let rc = null; for (let i = 0; i < 90 && !rc; i++) { rc = await provider.getTransactionReceipt(hash); if (!rc) await new Promise((r) => setTimeout(r, 2000)); }
+      if (!rc) return say('Not confirmed yet. Check your wallet activity before trying again. Tx: ' + hash, 'bad');
+      if (rc.status !== 1) return say('Transaction failed on chain. Tx: ' + hash, 'bad');
+      const addr = rc.contractAddress;
       state = 2; say('Done ✓ / انجام شد', 'ok'); $('go').hidden = true;
       const r = $('result'); r.hidden = false; r.replaceChildren();
-      const b = document.createElement('b'); b.textContent = 'Pool address / آدرس قرارداد'; const code = document.createElement('code'); code.id = 'addr'; code.textContent = addr;
+      const bb = document.createElement('b'); bb.textContent = 'Pool address / آدرس قرارداد'; const code = document.createElement('code'); code.id = 'addr'; code.textContent = addr;
       const cp = document.createElement('button'); cp.textContent = 'Copy / کپی'; cp.onclick = async () => { try { await navigator.clipboard.writeText(addr); cp.textContent = 'Copied ✓'; } catch (e) { cp.textContent = 'Select and copy it manually'; } };
-      r.append(b, code, cp);
+      r.append(bb, code, cp);
     }
-  } catch (e) { $('go').disabled = false; say('Failed: ' + (e.shortMessage || e.reason || e.message || e).toString().slice(0, 200), 'bad'); }
+  } catch (e) {
+    $('go').disabled = false;
+    const parts = [e.shortMessage, e.reason, e.message, e.code, e.info && e.info.error && (e.info.error.message || e.info.error.code), e.error && (e.error.message || e.error.code), e.data && JSON.stringify(e.data)].filter(Boolean).map(String);
+    say('Failed / ناموفق:\n' + [...new Set(parts)].join('\n').slice(0, 600), 'bad'); $('info').firstChild.style.whiteSpace = 'pre-wrap'; $('info').firstChild.style.wordBreak = 'break-all';
+  }
 }
 $('go').addEventListener('click', step);
 </script></main></body></html>
