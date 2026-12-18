@@ -30,6 +30,16 @@ const $ = (i) => document.getElementById(i);
 $('a1').textContent = A.token; $('a2').textContent = A.owner; $('a3').textContent = A.oracle;
 const say = (h, cls) => { $('info').replaceChildren(); const d = document.createElement('div'); d.className = cls || ''; d.textContent = h; $('info').append(d); };
 let state = 0, provider, signer;
+// Standard CREATE2 deployer (same address on many chains). Wallet browsers that cannot send contract-creation txs can still call it.
+const PROXY = '0x4e59b44847b379578588920cA78FbF26c0B4956C';
+async function buildDeploy() {
+  if ((await provider.getCode(PROXY)) === '0x') throw new Error('The standard CREATE2 deployer is not on this network.');
+  const f = new ethers.ContractFactory(ART.abi, ART.bytecode);
+  const initcode = (await f.getDeployTransaction(A.token, A.owner, A.oracle)).data;
+  const salt = ethers.ZeroHash;
+  const addr = ethers.getCreate2Address(PROXY, salt, ethers.keccak256(initcode));
+  return { addr, calldata: ethers.concat([salt, initcode]), exists: (await window.ethereum.request({ method: 'eth_getCode', params: [addr, 'latest'] })) !== '0x' };
+}
 async function step() {
   try {
     if (!window.ethereum) return say('No wallet. Open this page in the Trust Wallet browser. / کیف پول پیدا نشد. این صفحه را در مرورگر Trust Wallet باز کنید.', 'bad');
@@ -42,9 +52,9 @@ async function step() {
       const tk = new ethers.Contract(A.token, ['function decimals() view returns (uint8)', 'function symbol() view returns (string)'], provider);
       const [dec, sym] = await Promise.all([tk.decimals(), tk.symbol()]);
       if (Number(dec) !== 18) return say('Token decimals are not 18. Stopped.', 'bad');
-      const f = new ethers.ContractFactory(ART.abi, ART.bytecode, signer);
-      const tx = await f.getDeployTransaction(A.token, A.owner, A.oracle);
-      const gas = await provider.estimateGas({ ...tx, from: me }); const fee = (await provider.getFeeData()).gasPrice || 0n;
+      const dep = await buildDeploy(me);
+      if (dep.exists) return say('Already deployed at ' + dep.addr + ' with these exact values. / قبلاً با همین مقادیر ساخته شده: ' + dep.addr, 'ok');
+      const gas = await provider.estimateGas({ from: me, to: PROXY, data: dep.calldata }); const fee = (await provider.getFeeData()).gasPrice || 0n;
       const cost = Number(ethers.formatEther(gas * fee));
       state = 1; $('go').textContent = 'Deploy / دیپلوی';
       say(`Wallet ${me}${me.toLowerCase() === A.owner.toLowerCase() ? ' (owner ✓)' : ' (NOT the owner address!)'}\nToken ${sym}, 18 decimals ✓\nEstimated fee: about ${cost.toFixed(5)} BNB`, me.toLowerCase() === A.owner.toLowerCase() && cost < 0.03 ? 'ok' : 'bad');
@@ -54,16 +64,17 @@ async function step() {
     if (state === 1) {
       $('go').disabled = true; say('Confirm in your wallet… / در کیف پول تأیید کنید…');
       const me = await signer.getAddress();
-      const f = new ethers.ContractFactory(ART.abi, ART.bytecode, signer);
-      const data = (await f.getDeployTransaction(A.token, A.owner, A.oracle)).data;
-      const est = await provider.estimateGas({ from: me, data });
+      const dep = await buildDeploy(me);
+      const est = await provider.estimateGas({ from: me, to: PROXY, data: dep.calldata });
       const gas = '0x' + (est * 13n / 10n).toString(16);
-      const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: me, data, gas }] });
+      const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: me, to: PROXY, data: dep.calldata, gas }] });
       say('Sent. Waiting for the network… / ارسال شد، منتظر شبکه…\n' + hash); $('info').firstChild.style.whiteSpace = 'pre-wrap'; $('info').firstChild.style.wordBreak = 'break-all';
       let rc = null; for (let i = 0; i < 90 && !rc; i++) { rc = await provider.getTransactionReceipt(hash); if (!rc) await new Promise((r) => setTimeout(r, 2000)); }
       if (!rc) return say('Not confirmed yet. Check your wallet activity before trying again. Tx: ' + hash, 'bad');
       if (rc.status !== 1) return say('Transaction failed on chain. Tx: ' + hash, 'bad');
-      const addr = rc.contractAddress;
+      const addr = dep.addr;
+      let seen = '0x'; for (let i = 0; i < 10 && seen === '0x'; i++) { seen = await window.ethereum.request({ method: 'eth_getCode', params: [addr, 'latest'] }); if (seen === '0x') await new Promise((r) => setTimeout(r, 2000)); }
+      if (seen === '0x') return say('Transaction confirmed but the contract is not visible yet at ' + addr + '. Wait a minute and check it on bscscan. Tx: ' + hash, 'bad');
       state = 2; say('Done ✓ / انجام شد', 'ok'); $('go').hidden = true;
       const r = $('result'); r.hidden = false; r.replaceChildren();
       const bb = document.createElement('b'); bb.textContent = 'Pool address / آدرس قرارداد'; const code = document.createElement('code'); code.id = 'addr'; code.textContent = addr;
