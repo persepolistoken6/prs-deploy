@@ -102,6 +102,7 @@ label.opt.chk input{position:static;opacity:1;width:20px;height:20px;flex:none;m
 .note.ok{border-color:#f4c04a55}
 nav button{position:relative}
 nav .dot{position:absolute;top:2px;inset-inline-end:22%;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px;font-weight:700}
+.note.bad{border-color:#ff6b5e;background:#ff6b5e1a;color:#ffb4a8}
 </style>
 </head>
 <body>
@@ -198,9 +199,16 @@ const errorInterface = new Interface(POOL_ABI);
 // ---------- state ----------
 const S = { provider: null, account: null, chainId: null, pool: null, token: null, dec: 18, sym: 'PRS', owner: null, oracle: null, paused: false,
   matches: [], preds: [], tab: 'matches', balance: 0n, names: {}, busy: false, minDelay: 6300, koDelay: 10800, timeout: 259200 };
+// In the published build the pool address is fixed inside the file: a link (#pool=...) or saved value that points
+// somewhere else is ignored and reported, so nobody can be sent to a look-alike contract by a crafted link.
+const LOCKED_POOL = "0x921b6dba1beda6D0d4083435A257a65dd581189b";
 const cfg = (() => {
   const h = new URLSearchParams(location.hash.slice(1));
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('cfg') || '{}'); } catch (e) { /* ignore */ }
+  if (LOCKED_POOL) {
+    const other = [h.get('pool'), saved.pool].find((x) => x && x.toLowerCase() !== LOCKED_POOL.toLowerCase());
+    return { pool: LOCKED_POOL, chain: 56, api: '', foreign: other || '' };
+  }
   return { pool: h.get('pool') || saved.pool || '', chain: Number(h.get('chain') || saved.chain || 56), api: h.get('api') || saved.api || '' };
 })();
 const saveCfg = () => { try { localStorage.setItem('cfg', JSON.stringify(cfg)); } catch (e) { /* ignore */ } };
@@ -471,8 +479,9 @@ function render() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
   $('risk').textContent = t('risk');
   const c = $('connect'); c.replaceChildren();
+  const foreignWarn = cfg.foreign ? el('div', { class: 'note bad' }, tl('foreignPool')) : '';
   const poolIn = el('input', { type: 'text', value: cfg.pool, placeholder: '0x…', 'aria-label': t('pool') });
-  const poolRow = el('div', { class: 'row' }, poolIn, el('button', { class: 'secondary', onclick: async () => {
+  const poolRow = LOCKED_POOL ? el('div', { class: 'row' }, el('code', {}, cfg.pool), el('a', { href: 'https://bscscan.com/address/' + cfg.pool, target: '_blank', rel: 'noopener', style: 'color:var(--gold)' }, 'BscScan ↗')) : el('div', { class: 'row' }, poolIn, el('button', { class: 'secondary', onclick: async () => {
     const v = poolIn.value.trim(); if (!isAddress(v)) return say(t('noPool'), true);
     cfg.pool = getAddress(v); saveCfg(); say(''); await loadAll();
   } }, t('save')));
@@ -487,6 +496,7 @@ function render() {
       el('details', {}, el('summary', {}, `⚙ ${t('pool')}`), poolRow));
     if (S.chainId !== cfg.chain) c.append(el('div', { class: 'note' }, `${t('wrongChain')} ${(CHAINS[cfg.chain] || {}).name || cfg.chain}`), el('button', { onclick: () => switchChain().catch((e) => say(friendly(e), true)) }, t('switchNet')));
   }
+  if (foreignWarn) c.prepend(foreignWarn);
   const staff = !!(S.account && ((S.owner && S.owner.toLowerCase() === S.account.toLowerCase()) || (S.oracle && S.oracle.toLowerCase() === S.account.toLowerCase())));
   const ICON = { matches: '⚽', mine: '🎫', admin: '⚙️' };
   const tabs = $('tabs'); tabs.replaceChildren(...['matches', 'mine', 'admin'].map((k) => el('button', { class: S.tab === k ? 'on' : '', onclick: () => { S.tab = k; render(); } }, el('i', {}, ICON[k]), t(k), k === 'admin' && staff && overdueMatches().length ? el('span', { class: 'dot' }, String(overdueMatches().length)) : '')),
@@ -546,6 +556,7 @@ const T2 = {
     cancelHelp: 'For postponed or cancelled matches. Everyone gets the full stake back, no fee, no burn.', refunding: 'Returning stakes', batch: 'batch', of: 'of', nobodyLeft: 'No refunds left to send.',
     toTeams: 'Teams',
     overdueTitle: '⏰ Matches waiting for a result', overdueLine: 'no result yet', overdueFor: 'since the start', overdueAct: 'Enter the result below, or cancel the match if it was cancelled.', overdueAuto: 'Automatic refund opens in', hoursShort: 'h', daysShort: 'd',
+    foreignPool: 'WARNING: this link pointed to a different contract. It was ignored. Only the official contract shown below is used. Never trust a link that asks you to change it.',
     oneWallet: 'The management wallet is both owner and oracle: everything is done from this one wallet.',
   },
   fa: {
@@ -579,6 +590,7 @@ const T2 = {
     cancelHelp: 'برای بازی‌های عقب‌افتاده یا لغوشده. همه کل مبلغشان را پس می‌گیرند، بدون کارمزد و بدون سوزاندن.', refunding: 'در حال بازگرداندن پول‌ها', batch: 'دسته', of: 'از', nobodyLeft: 'بازپرداختی باقی نمانده.',
     toTeams: 'تیم‌ها',
     overdueTitle: '⏰ بازی‌های منتظر نتیجه', overdueLine: 'هنوز نتیجه ندارد', overdueFor: 'از شروع بازی', overdueAct: 'پایین نتیجه را وارد کنید، یا اگر بازی لغو شده آن را لغو کنید.', overdueAuto: 'بازپرداخت خودکار باز می‌شود تا', hoursShort: 'ساعت', daysShort: 'روز',
+    foreignPool: 'هشدار: این لینک به قرارداد دیگری اشاره می‌کرد و نادیده گرفته شد. فقط قرارداد رسمی که پایین نوشته شده استفاده می‌شود. به لینکی که می‌خواهد آن را عوض کند اعتماد نکنید.',
     oneWallet: 'کیف پول مدیریت همزمان مالک و اوراکل است: همه کارها با همین یک کیف پول انجام می‌شود.',
   },
 };
