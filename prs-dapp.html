@@ -40,7 +40,7 @@ button:disabled{opacity:.45;cursor:default;box-shadow:none}
 .badge.s-win{color:#1a1000;background:var(--gold);border-color:var(--gold);font-weight:700}
 @keyframes pulse{70%{box-shadow:0 0 0 7px #f4c04a00}100%{box-shadow:0 0 0 0 #f4c04a00}}
 .note{border:1px solid #f4c04a55;background:#f4c04a10;color:var(--warn);border-radius:14px;padding:10px 12px;font-size:13px;margin:8px 0;line-height:1.5}
-#status{position:fixed;inset-inline:12px;bottom:84px;padding:12px 16px;background:#2a1517;color:#fff;font-size:15px;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px #000a;z-index:5;max-width:496px;margin:0 auto}
+#status{cursor:pointer;position:fixed;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom));padding:12px 16px;background:#2a1517;color:#fff;font-size:15px;border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px #000a;z-index:5;max-width:496px;margin:0 auto}
 #status:empty{display:none}
 #status.error{background:#5a0f15;border-color:#ff6b5e}
 nav{position:fixed;inset-inline:0;bottom:0;z-index:4;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0a0607ee;backdrop-filter:blur(10px);border-top:1px solid var(--edge);justify-content:center}
@@ -74,6 +74,14 @@ details summary{cursor:pointer;color:var(--mute);font-size:13px;margin-top:12px}
 code{font-size:12px;word-break:break-all;color:#e8d7b0}
 .rule{margin-top:10px;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--edge);padding-top:8px}
 .kick{font-size:13px;color:var(--mute);margin-bottom:2px}
+.tz{font-size:12.5px;color:var(--mute);margin:2px 0 6px;line-height:1.5}
+.closes{font-size:13px;color:var(--gold);margin:0 0 6px}
+.fld{margin-top:8px}.lbl{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.cp input.cpick{width:100%}
+.cpl{display:none;max-height:230px;overflow:auto;border:1px solid var(--edge);border-radius:12px;background:var(--bg2);margin-top:4px;-webkit-overflow-scrolling:touch}
+.cpl.on{display:block}
+.cpl button{display:block;width:100%;text-align:start;background:transparent;color:var(--ink);box-shadow:none;border-radius:0;border-bottom:1px solid var(--edge);padding:11px 14px;font-weight:500;font-size:15px}
+.cpl button.cnone{color:var(--mute)}
 .hero{text-align:center;padding:22px 16px}
 .hero .big{width:132px;height:132px;border-radius:50%;margin:0 auto;display:block;box-shadow:0 10px 36px #e0252f66,0 0 0 2px #f4c04a88}
 .hero p{margin:6px 0 14px;color:var(--mute)}
@@ -85,13 +93,13 @@ code{font-size:12px;word-break:break-all;color:#e8d7b0}
 .tbadge{position:relative;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#fff;font-weight:800;font-size:20px;border:2px solid var(--gold);box-shadow:0 6px 16px #0008}
 .tbadge.flagbig{background:#0d0809;font-size:32px}
 .tbadge .mini{position:absolute;inset-inline-end:-6px;bottom:-4px;font-style:normal;font-size:17px;background:#0d0809;border-radius:50%;line-height:1;padding:1px}
-.teamrow{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:8px}
+.teamrow{display:grid;grid-template-columns:1fr;gap:4px;margin-top:10px}
 label{display:block;font-size:13px;color:var(--mute);margin-top:8px}
 label>input,label>select,label>div>input{width:100%;margin-top:4px}
 label.opt{margin-top:0}
 label.opt.block{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:12px}
 label.opt.block input{margin-top:3px;width:20px;height:20px;flex:none}
-.letter{padding-inline-start:20px;font-size:14px;line-height:1.6;color:#e6dcd4;max-height:260px;overflow:auto;border:1px solid var(--edge);border-radius:14px;padding-block:10px;padding-inline-end:12px;background:#0b0708}
+.letter{padding-inline-start:34px;font-size:14px;line-height:1.6;color:#e6dcd4;max-height:260px;overflow:auto;border:1px solid var(--edge);border-radius:14px;padding-block:10px;padding-inline-end:12px;background:#0b0708}
 .letter li{margin:6px 0}
 .claimall{border-top-color:var(--accent)}
 label.opt.chk{display:flex;align-items:flex-start;gap:10px;text-align:start;flex:none;color:var(--ink);font-size:14px;margin-top:12px}
@@ -124,7 +132,7 @@ const T = {
     risk: 'Experimental and not audited. Your prediction may not come true, and you may lose your entire stake. Only use money you can afford to lose. Do not use this app if predictions like this are prohibited where you live.',
     connect: 'Connect wallet', connected: 'Connected', pool: 'Pool contract address', save: 'Save', wrongChain: 'Wrong network. Switch to',
     switchNet: 'Switch network', matches: 'Matches', mine: 'My predictions', admin: 'Admin', noMatches: 'No matches yet.', noPreds: 'No predictions yet.',
-    match: 'Match', kickoff: 'Kickoff', pot: 'Total pool', stake: 'Stake', range: 'allowed', home: 'Home win', draw: 'Draw', away: 'Away win',
+    match: 'Match', kickoff: 'Kickoff', pot: 'Total pool', stake: 'Stake', range: 'allowed', home: 'Team 1 wins', draw: 'Draw', away: 'Team 2 wins',
     open: 'Open', closedWait: 'Closed (match in play)', readyResult: 'Ended, waiting for the result', locked: 'Locked (in play)', resolved: 'Finished', refundable: 'Refundable', expired: 'No result in time: refund available',
     winner: 'Winner', place: 'Place prediction', update: 'Change', cancel: 'Cancel', claim: 'Claim reward', refund: 'Claim refund', apply: 'Save change',
     won: 'Won', lost: 'Lost', claimed: 'Claimed', cancelled: 'Cancelled', pending: 'Waiting for result', estPayout: 'Estimated payout',
@@ -145,7 +153,7 @@ const T = {
     risk: 'آزمایشی و ممیزی‌نشده است. ممکن است پیش‌بینی شما تحقق پیدا نکند و تمام مبلغ خود را از دست بدهید. فقط پولی استفاده کنید که توان از دست دادنش را دارید. اگر چنین پیش‌بینی‌ای در محل زندگی شما ممنوع است، از این اپ استفاده نکنید.',
     connect: 'اتصال کیف پول', connected: 'متصل', pool: 'آدرس قرارداد استخر', save: 'ذخیره', wrongChain: 'شبکه اشتباه است. به این شبکه بروید:',
     switchNet: 'تغییر شبکه', matches: 'بازی‌ها', mine: 'پیش‌بینی‌های من', admin: 'مدیریت', noMatches: 'هنوز بازی‌ای نیست.', noPreds: 'هنوز پیش‌بینی‌ای ندارید.',
-    match: 'بازی', kickoff: 'شروع', pot: 'کل استخر', stake: 'مبلغ', range: 'مجاز', home: 'برد میزبان', draw: 'مساوی', away: 'برد مهمان',
+    match: 'بازی', kickoff: 'شروع', pot: 'کل استخر', stake: 'مبلغ', range: 'مجاز', home: 'برد تیم اول', draw: 'مساوی', away: 'برد تیم دوم',
     open: 'باز', closedWait: 'بسته شد (بازی در جریان)', readyResult: 'تمام شد، منتظر ثبت نتیجه', locked: 'قفل (در جریان)', resolved: 'تمام شد', refundable: 'قابل بازپرداخت', expired: 'نتیجه به‌موقع ثبت نشد: بازپرداخت ممکن است',
     winner: 'برنده', place: 'ثبت پیش‌بینی', update: 'ویرایش', cancel: 'لغو', claim: 'دریافت جایزه', refund: 'دریافت بازپرداخت', apply: 'ذخیره تغییر',
     won: 'برده', lost: 'باخته', claimed: 'دریافت شد', cancelled: 'لغو شد', pending: 'منتظر نتیجه', estPayout: 'جایزه تقریبی',
@@ -227,7 +235,13 @@ function el(tag, attrs, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return n;
 }
-function say(text, isError) { const s = $('status'); s.textContent = text || ''; s.className = isError ? 'error' : ''; }
+let sayTimer = null;
+function say(text, isError) {
+  const s = $('status'); s.textContent = text || ''; s.className = isError ? 'error' : '';
+  clearTimeout(sayTimer);
+  // The message must not stay on screen: it covers the tab bar and the bottom of the page.
+  if (text) { const final = isError || text === T[lang].done || text === T[lang].signedOk; sayTimer = setTimeout(() => { s.textContent = ''; s.className = ''; }, isError ? 9000 : final ? 3500 : 25000); }
+}
 const fmt = (v) => { const s = formatUnits(v, S.dec); const [a, b = ''] = s.split('.'); return b.replace(/0+$/, '') ? `${a}.${b.replace(/0+$/, '').slice(0, 4)}` : a; };
 const when = (ts) => new Date(Number(ts) * 1000).toLocaleString(lang === 'fa' ? 'fa-IR' : undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
@@ -361,16 +375,16 @@ function matchState(m) {
   if (n >= start) return { key: 'closedWait', open: false };
   return { key: 'open', open: !S.paused };
 }
-function poolBar(m) {
+function poolBar(m, id) {
   const total = m.totalPool || 1n, cols = ['#e0252f', '#8a7f7a', '#f4c04a'];
   const bar = el('div', { class: 'bar' + (m.totalPool === 0n ? ' empty' : '') }, m.outcomePools.filter((p, i) => !(m.noDraw && i === 1)).map((p) => el('i', { style: `width:${Number((p * 10000n) / total) / 100}%;background:${cols[m.outcomePools.indexOf(p)]}` })));
   const cc = ['#e0252f', '#8a7f7a', '#f4c04a'];
-  const leg = el('div', { class: 'legend' }, [0, 1, 2].filter((i) => !(m.noDraw && i === 1)).map((i) => el('span', {}, el('em', { style: `background:${cc[i]}` }), t(OUT[i]), el('b', {}, fmt(m.outcomePools[i])))));
+  const leg = el('div', { class: 'legend' }, [0, 1, 2].filter((i) => !(m.noDraw && i === 1)).map((i) => el('span', {}, el('em', { style: `background:${cc[i]}` }), outName(id, i), el('b', {}, fmt(m.outcomePools[i])))));
   return el('div', {}, bar, leg);
 }
-function outcomePicker(name, m, current) {
+function outcomePicker(name, m, current, id) {
   return el('div', { class: 'picks' }, [0, 1, 2].filter((i) => !(m.noDraw && i === 1)).map((i) =>
-    el('label', { class: 'opt' }, el('input', { type: 'radio', name, value: String(i), checked: i === (current ?? 0) }), el('span', {}, t(OUT[i])))));
+    el('label', { class: 'opt' }, el('input', { type: 'radio', name, value: String(i), checked: i === (current ?? 0) }), el('span', {}, outName(id, i)))));
 }
 const picked = (root, name) => Number(root.querySelector(`input[name="${name}"]:checked`)?.value ?? 0);
 function stakeHint(m) {
@@ -381,14 +395,14 @@ const BADGE = { open: 's-open', closedWait: 's-play', readyResult: 's-play', res
 const badge = (key, text) => el('span', { class: 'badge ' + (BADGE[key] || '') }, text ?? t(key));
 function matchCard({ id, m }) {
   const st = matchState(m), card = el('div', { class: 'card' });
-  card.append(el('div', { class: 'kick' }, `📅 ${when(m.scheduledStart)}`), matchTitle(id),
+  card.append(kickBlock(m), matchTitle(id),
     el('div', {}, badge(st.key), m.noDraw ? el('span', { class: 'badge' }, '🏆 ' + (lang === 'fa' ? 'تک‌حذفی' : 'knockout')) : ''),
     el('div', { class: 'pot' }, el('span', { class: 'mute' }, t('pot')), el('b', {}, `${fmt(m.totalPool)} ${S.sym}`)),
-    poolBar(m), el('div', { class: 'rule' }, '📋 ' + t(m.noDraw ? 'ruleKO' : 'rule90')));
-  if (Number(m.status) === STATUS.RESOLVED) card.append(el('div', { class: 'row' }, el('span', { class: 'badge s-win' }, `🏆 ${t('winner')}: ${t(OUT[Number(m.winningOutcome)])}`)));
+    poolBar(m, id), el('div', { class: 'rule' }, '📋 ' + t(m.noDraw ? 'ruleKO' : 'rule90')));
+  if (Number(m.status) === STATUS.RESOLVED) card.append(el('div', { class: 'row' }, el('span', { class: 'badge s-win' }, `🏆 ${t('winner')}: ${outName(id, Number(m.winningOutcome))}`)));
   if (st.open) {
     const amt = el('input', { type: 'text', inputmode: 'decimal', value: fmt(Number(m.mode) === 0 ? m.fixedStake : m.minStake), 'aria-label': t('amount') });
-    const name = 'o' + id, box = el('div', {}, el('div', { class: 'mute' }, stakeHint(m)), outcomePicker(name, m),
+    const name = 'o' + id, box = el('div', {}, el('div', { class: 'mute' }, stakeHint(m)), outcomePicker(name, m, undefined, id),
       el('div', { class: 'row' }, amt, el('button', { disabled: S.busy, onclick: () => run(t('sending'), async () => {
         return placeBet(id, picked(box, name), parseAmount(amt.value));
       }) }, t('place'))), el('div', { class: 'mute' }, t('needTwo')));
@@ -406,7 +420,7 @@ function predCard({ id, p }) {
   if (p.cancelled) label = t('cancelled'); else if (p.claimed) label = t('claimed');
   else if (resolved) label = win === 0 ? t('refundable') : outcome === Number(m.winningOutcome) ? t('won') : t('lost');
   else if (st.refund) label = t('refundable');
-  card.append(el('h2', {}, nameOf(Number(p.matchId))), el('div', { class: 'pot' }, el('span', { class: 'mute' }, t(OUT[outcome])), el('b', {}, `${fmt(p.amount)} ${S.sym}`)),
+  card.append(el('h2', {}, nameOf(Number(p.matchId))), el('div', { class: 'pot' }, el('span', { class: 'mute' }, outName(Number(p.matchId), outcome)), el('b', {}, `${fmt(p.amount)} ${S.sym}`)),
     el('div', {}, el('span', { class: 'badge ' + (label === t('won') ? 's-win' : label === t('lost') ? 's-bad' : label === t('pending') ? 's-play' : 's-done') }, label), badge(st.key)));
   const done = p.cancelled || p.claimed;
   if (!done && resolved && win > 0 && outcome === Number(m.winningOutcome)) {
@@ -418,7 +432,7 @@ function predCard({ id, p }) {
     card.append(el('div', { class: 'row' }, el('button', { disabled: S.busy, onclick: () => run(t('sending'), () => S.pool.claimRefund(id)) }, t('refund'))));
   } else if (!done && st.key === 'open' || (!done && Number(m.status) === STATUS.OPEN && now() < Number(m.scheduledStart))) {
     const amt = el('input', { type: 'text', inputmode: 'decimal', value: fmt(p.amount) }), name = 'e' + id;
-    const box = el('div', {}, el('div', { class: 'mute' }, stakeHint(m)), outcomePicker(name, m, outcome), el('div', { class: 'row' }, amt,
+    const box = el('div', {}, el('div', { class: 'mute' }, stakeHint(m)), outcomePicker(name, m, outcome, Number(p.matchId)), el('div', { class: 'row' }, amt,
       el('button', { disabled: S.busy || S.paused, onclick: () => run(t('sending'), async () => {
         const a = parseAmount(amt.value); if (a > p.amount) await ensureAllowance(a - p.amount); say(t('sending'));
         return S.pool.updatePrediction(id, picked(box, name), a);
@@ -436,14 +450,14 @@ function adminView() {
   if (!isOwner) v.append(el('div', { class: 'note' }, t('notAuth')));
   { const ob = overdueBox(); if (ob) v.insertBefore(ob, v.firstChild); }
   if (S.owner && S.oracle && S.owner.toLowerCase() === S.oracle.toLowerCase()) v.insertBefore(el('div', { class: 'note ok' }, t('oneWallet')), v.firstChild);
-  const start = el('input', { type: 'datetime-local' }), min = el('input', { type: 'text', inputmode: 'decimal', value: '1' }), max = el('input', { type: 'text', inputmode: 'decimal', value: '5' });
+  const start = kickoffField(), min = el('input', { type: 'text', inputmode: 'decimal', value: '1' }), max = el('input', { type: 'text', inputmode: 'decimal', value: '5' });
   const nd = el('input', { type: 'checkbox' }), tf = teamFields();
   v.append(el('div', { class: 'card' }, el('h2', {}, t('create')), el('div', { class: 'mute' }, t('createHelp')),
     tf.node,
-    el('label', {}, t('start'), el('div', {}, start)), el('div', { class: 'row' }, el('label', {}, t('minStake'), min), el('label', {}, t('maxStake'), max)),
+    start.node, el('div', { class: 'row' }, el('label', {}, t('minStake'), min), el('label', {}, t('maxStake'), max)),
     el('label', { class: 'opt chk' }, nd, t('noDraw')), el('div', { class: 'mute' }, t('noDrawHelp')),
     el('div', { class: 'row' }, el('button', { disabled: S.busy, onclick: () => run(t('sending'), async () => {
-      const ts = Math.floor(new Date(start.value).getTime() / 1000); if (!ts) throw new Error('kickoff');
+      const ts = start.ts(); if (!ts) throw new Error('kickoff');
       const info = encodeInfo(tf.get());
       const next = await S.pool.nextMatchId();
       const tx = await S.pool.createMatch(ts, 1, 0, parseAmount(min.value), parseAmount(max.value), false, nd.checked);
@@ -456,9 +470,9 @@ function adminView() {
   for (const { id, m } of S.matches) {
     const status = Number(m.status), n = now(), st = Number(m.scheduledStart), box = el('div', { class: 'card' });
     const canResolve = status === STATUS.OPEN && n >= st + delayOf(m) && n < st + S.timeout;
-    const sel = el('select', {}, [0, 1, 2].filter((i) => !(m.noDraw && i === 1)).map((i) => el('option', { value: String(i) }, t(OUT[i]))));
+    const sel = el('select', {}, [0, 1, 2].filter((i) => !(m.noDraw && i === 1)).map((i) => el('option', { value: String(i) }, outName(id, i))));
     const chk = el('input', { type: 'checkbox' });
-    box.append(matchTitle(id), el('div', { class: 'mute' }, `${t(matchState(m).key)} · ${t('kickoff')}: ${when(st)}`), el('div', { class: 'mute' }, 'Oracle: ', el('code', {}, m.oracle)), el('div', { class: 'rule' }, '📋 ' + t(m.noDraw ? 'ruleKO' : 'rule90') + ' ' + t('resultHint')));
+    box.append(matchTitle(id), el('div', { class: 'mute' }, `${t(matchState(m).key)} · ${t('kickoff')}: ${when(st)} (${zoneTag()})`), el('div', { class: 'mute' }, 'Oracle: ', el('code', {}, m.oracle)), el('div', { class: 'rule' }, '📋 ' + t(m.noDraw ? 'ruleKO' : 'rule90') + ' ' + t('resultHint')));
     const row = el('div', { class: 'row' });
     if (canResolve) { row.append(sel, el('button', { disabled: S.busy, onclick: () => run(t('sending'), () => S.pool.resolveMatch(id, Number(sel.value))) }, t('resolve'))); batch.push({ id, sel, chk }); row.append(el('label', { class: 'opt chk' }, chk, t('include'))); }
     box.append(row);
@@ -517,8 +531,9 @@ function init() {
   for (const [k, v] of Object.entries(LANGS)) pick.add(new Option(v, k));
   pick.value = lang;
   pick.addEventListener('change', () => { lang = pick.value; try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ } render(); });
+  $('status').addEventListener('click', () => say(''));
   render();
-  setInterval(() => { if (!S.busy && document.visibilityState === 'visible' && S.poolOk && !typingInForm()) loadAll(); }, 30000);
+  setInterval(() => { if (!S.busy && document.visibilityState === 'visible' && S.poolOk && !typingInForm() && !document.querySelector('#view .letter')) loadAll(); }, 30000);
   if (window.ethereum && window.ethereum.selectedAddress) connect().catch(() => {});
 }
 
@@ -550,7 +565,8 @@ const T2 = {
     signBtn: 'Sign with my wallet', needFields: 'Please fill in all fields and tick both boxes.', badName: 'Please enter your name.',
     under18: 'You must be 18 or older to use this app.', blockedCountry: 'This app is not available in your country. You cannot sign this declaration.',
     signedOk: 'Signed. Welcome!', signedBy: 'Declaration signed', redo: 'Sign again',
-    homeTeam: 'Home team', awayTeam: 'Away team', league: 'Competition (optional)', teamCountry: 'Country / flag (optional)', noCountry: '— none —',
+    homeTeam: 'Team 1 (home)', awayTeam: 'Team 2 (away)', searchCountry: 'Search country…', noCountryFound: 'No country found.',
+    tzLabel: 'Time zone of the kickoff time you enter', tzSaved: 'Will be saved as', yourTime: 'Your device time zone', tehran: 'Tehran', closesIn: 'Predictions close in', minShort: 'min', thisPhone: 'This phone', kickPast: 'The kickoff time must be in the future.', league: 'Competition (optional)', teamCountry: 'Country / flag (optional)', noCountry: '— none —',
     namesHelp: 'Type a team name or pick one from the list (all national teams have flags). Names are stored on the blockchain so every user sees them.',
     needTeams: 'Enter both team names.', saveNames: 'Save names', editNames: 'Edit names', namesSaved: 'Names saved.',
     claimAll: 'Claim everything', claimAllHelp: 'rewards and refunds in one transaction', nothingToClaim: 'Nothing to claim.',
@@ -584,7 +600,8 @@ const T2 = {
     signBtn: 'امضا با کیف پول', needFields: 'همهٔ فیلدها را پر کنید و هر دو تیک را بزنید.', badName: 'نام خود را وارد کنید.',
     under18: 'برای استفاده باید ۱۸ سال یا بیشتر داشته باشید.', blockedCountry: 'این برنامه در کشور شما در دسترس نیست و نمی‌توانید این اظهارنامه را امضا کنید.',
     signedOk: 'امضا شد. خوش آمدید!', signedBy: 'اظهارنامه امضا شده', redo: 'امضای دوباره',
-    homeTeam: 'تیم میزبان', awayTeam: 'تیم مهمان', league: 'مسابقه / لیگ (اختیاری)', teamCountry: 'کشور / پرچم (اختیاری)', noCountry: '— بدون —',
+    homeTeam: 'تیم اول', awayTeam: 'تیم دوم', searchCountry: 'جستجوی کشور…', noCountryFound: 'کشوری پیدا نشد.',
+    tzLabel: 'منطقهٔ زمانی ساعتی که وارد می‌کنید', tzSaved: 'ثبت می‌شود به‌صورت', yourTime: 'منطقهٔ زمانی دستگاه شما', tehran: 'تهران', closesIn: 'ثبت پیش‌بینی بسته می‌شود تا', minShort: 'دقیقه', thisPhone: 'همین گوشی', kickPast: 'زمان شروع باید در آینده باشد.', league: 'مسابقه / لیگ (اختیاری)', teamCountry: 'کشور / پرچم (اختیاری)', noCountry: '— بدون —',
     namesHelp: 'اسم تیم را بنویسید یا از فهرست انتخاب کنید (همهٔ تیم‌های ملی پرچم دارند). اسم‌ها روی بلاکچین ذخیره می‌شوند تا همهٔ کاربرها ببینند.',
     needTeams: 'نام هر دو تیم را وارد کنید.', saveNames: 'ذخیرهٔ نام‌ها', editNames: 'ویرایش نام‌ها', namesSaved: 'نام‌ها ذخیره شد.',
     claimAll: 'دریافت همه', claimAllHelp: 'جایزه‌ها و بازپرداخت‌ها در یک تراکنش', nothingToClaim: 'چیزی برای دریافت نیست.',
@@ -644,6 +661,90 @@ const LEAGUES = ['Persian Gulf Pro League', 'Azadegan League', 'Hazfi Cup', 'Pre
   'UEFA Champions League', 'UEFA Europa League', 'UEFA Conference League', 'AFC Champions League', 'CAF Champions League', 'Copa Libertadores', 'FIFA World Cup', 'FIFA World Cup qualifiers',
   'UEFA European Championship', 'UEFA Nations League', 'AFC Asian Cup', 'Copa América', 'Africa Cup of Nations', 'Gold Cup', 'Friendly', 'FA Cup', 'Copa del Rey', 'DFB-Pokal', 'Coppa Italia'];
 
+
+// ---------- searchable country picker ----------
+let restoring = false; // true while restoreForm re-fires events: the picker must not open its list then
+const normSearch = (s) => String(s || '').toLowerCase().replace(/[\u200c\u200e\u200f]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064b-\u065f]/g, '').replace(/[آأإ]/g, 'ا').replace(/\s+/g, ' ').trim();
+function countryPicker({ codes, value, label, none }) {
+  const hidden = el('input', { type: 'hidden', value: value || '' });
+  const input = el('input', { type: 'text', class: 'cpick', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': label, placeholder: '🔍 ' + tl('searchCountry') });
+  const list = el('div', { class: 'cpl' });
+  let index = null;
+  const labelOf = (c) => `${flag(c)} ${countryName(c)}`;
+  const fire = () => hidden.dispatchEvent(new Event('change', { bubbles: true }));
+  const setValue = (c, notify) => { hidden.value = c || ''; input.value = c ? labelOf(c) : ''; list.classList.remove('on'); if (notify) fire(); };
+  const show = (q) => {
+    if (!index) index = codes.map((c) => ({ c, key: normSearch([countryName(c, 'fa'), countryName(c, 'en'), c].join(' ')) }));
+    const k = normSearch(q), starts = (x) => x.key.split(' ').some((w) => w.startsWith(k)) ? 0 : 1, found = (k ? index.filter((x) => x.key.includes(k)).sort((x, y) => starts(x) - starts(y)) : index).slice(0, k ? 40 : 400); // names that start with the typed letters come first
+    list.replaceChildren(...(none ? [el('button', { type: 'button', class: 'cnone', onclick: () => setValue('', true) }, tl('noCountry'))] : []),
+      ...found.map((x) => el('button', { type: 'button', 'data-code': x.c, onclick: () => setValue(x.c, true) }, labelOf(x.c))),
+      found.length ? '' : el('div', { class: 'mute', style: 'padding:10px 12px' }, tl('noCountryFound')));
+    list.classList.add('on');
+  };
+  input.addEventListener('focus', () => { if (restoring) return; if (hidden.value) input.select(); show(hidden.value ? '' : input.value); });
+  input.addEventListener('input', () => { if (restoring) return; if (hidden.value) { hidden.value = ''; fire(); } show(input.value); });
+  input.addEventListener('blur', () => setTimeout(() => { list.classList.remove('on'); if (!hidden.value) input.value = ''; }, 120));
+  list.addEventListener('mousedown', (ev) => ev.preventDefault()); // keep the keyboard open while tapping a result
+  const api = { node: el('div', { class: 'cp' }, input, hidden, list), input, hidden, get value() { return hidden.value; }, set value(v) { setValue(v, false); } };
+  if (value) setValue(value, false);
+  return api;
+}
+
+// ---------- time zones ----------
+const DEVICE_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) { return ''; } })();
+const utcName = (offMin) => { const a = Math.abs(offMin); return 'UTC' + (offMin < 0 ? '-' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); };
+const zoneTag = () => utcName(-new Date().getTimezoneOffset()) + (DEVICE_TZ ? ' · ' + DEVICE_TZ : '');
+function tzOffsetMs(utcMs, tz) {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const o = {}; for (const p of f.formatToParts(new Date(utcMs))) o[p.type] = p.value;
+  return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second) - Math.floor(utcMs / 1000) * 1000;
+}
+// "2026-12-30T22:00" typed in zone tz ('device' = this phone's zone) -> unix seconds
+function zonedToUtc(str, tz) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(str || ''); if (!m) return 0;
+  if (!tz || tz === 'device') return Math.floor(new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() / 1000);
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  let ts = guess - tzOffsetMs(guess, tz); ts = guess - tzOffsetMs(ts, tz);
+  return Math.floor(ts / 1000);
+}
+const hm = (ts, tz) => new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000));
+const latin = (ts, tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz || undefined, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts * 1000)).replace(',', '');
+function untilText(sec) {
+  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+  const parts = d ? [`${d} ${tl('daysShort')}`, `${h} ${tl('hoursShort')}`] : h ? [`${h} ${tl('hoursShort')}`, `${m} ${tl('minShort')}`] : [`${Math.max(1, m)} ${tl('minShort')}`];
+  return parts.join(lang === 'fa' ? ' و ' : ' ');
+}
+// Kickoff block of a match card: the time in the viewer's own zone, plus Tehran and UTC for reference, plus a countdown.
+function kickBlock(m) {
+  const ts = Number(m.scheduledStart), n = now();
+  return el('div', {}, el('div', { class: 'kick' }, `📅 ${when(ts)}`),
+    el('div', { class: 'tz' }, `🕒 ${tl('yourTime')}: ${zoneTag()} · ${tl('tehran')} ${hm(ts, 'Asia/Tehran')} · UTC ${hm(ts, 'UTC')}`),
+    n < ts ? el('div', { class: 'closes' }, `⏳ ${tl('closesIn')} ${untilText(ts - n)}`) : '');
+}
+const TZ_CHOICES = ['Asia/Tehran', 'device', 'Asia/Baghdad', 'Asia/Dubai', 'Europe/Istanbul', 'Europe/London', 'Europe/Madrid', 'America/New_York', 'America/Sao_Paulo', 'UTC'];
+function kickoffField() {
+  const input = el('input', { type: 'datetime-local' });
+  const opts = TZ_CHOICES.filter((z) => z !== 'device' || DEVICE_TZ).map((z) => {
+    const off = z === 'device' ? -new Date().getTimezoneOffset() : Math.round(tzOffsetMs(Date.now(), z) / 60000);
+    const name = z === 'device' ? `${tl('thisPhone')} (${DEVICE_TZ})` : z === 'Asia/Tehran' ? (lang === 'fa' ? 'ایران (تهران)' : 'Iran (Tehran)') : z.replace('_', ' ');
+    return el('option', { value: z }, `${name} · ${utcName(off)}`);
+  });
+  const sel = el('select', { id: 'tzsel', 'aria-label': tl('tzLabel') }, opts); sel.value = 'Asia/Tehran';
+  const prev = el('div', { class: 'tz' });
+  const ts = () => zonedToUtc(input.value, sel.value);
+  const upd = () => { const v = ts(); prev.textContent = v ? `${tl('tzSaved')}: ${latin(v, 'UTC')} UTC · ${tl('tehran')} ${latin(v, 'Asia/Tehran')} · ${latin(v)}${DEVICE_TZ ? ' (' + DEVICE_TZ + ')' : ''}` : ''; };
+  input.addEventListener('input', upd); input.addEventListener('change', upd); sel.addEventListener('change', upd);
+  const node = el('div', {}, el('label', {}, tl('start'), el('div', {}, input)), el('label', {}, tl('tzLabel'), sel), prev);
+  return { node, ts, input, sel };
+}
+// Names of the three outcomes: the team names themselves ("Barcelona win"), never "home/away".
+function outName(id, i) {
+  if (i === 1) return t('draw');
+  const info = S.info && S.info[id], nm = info ? (i === 0 ? info.h : info.a) : '';
+  if (!nm) return t(OUT[i]);
+  return lang === 'fa' ? `برد ${nm}` : `${nm} win`;
+}
+
 // ---------- match info stored on the blockchain ----------
 // Format (one string, at most 300 bytes): 1|home|away|homeCountry|awayCountry|flagBits|competition
 const cleanPart = (s, n) => String(s || '').replace(/[|\n\r]/g, ' ').trim().slice(0, n);
@@ -686,12 +787,12 @@ function teamFields(initial, withLists = true) {
   const init = initial || {};
   const list = el('datalist', { id: 'teamlist' }, [...sortedBy(teamCodes()).map((c) => el('option', { value: countryName(c) })), ...CLUBS.map((c) => el('option', { value: c }))]);
   const leagueList = el('datalist', { id: 'leaguelist' }, LEAGUES.map((c) => el('option', { value: c })));
-  const options = () => [el('option', { value: '' }, tl('noCountry')), ...sortedBy([...COUNTRY_CODES, ...Object.keys(HOME_NATIONS)]).map((c) => el('option', { value: c }, `${flag(c)} ${countryName(c)}`))];
+  const allCodes = () => sortedBy([...COUNTRY_CODES, ...Object.keys(HOME_NATIONS)]);
   const mk = (label, name, code) => {
     const input = el('input', { type: 'text', list: 'teamlist', maxlength: '40', value: name || '', 'aria-label': label, placeholder: label });
-    const sel = el('select', { 'aria-label': tl('teamCountry') }, options()); sel.value = code || '';
+    const sel = countryPicker({ codes: allCodes(), value: code || '', label: tl('teamCountry'), none: true });
     input.addEventListener('change', () => { const c = nationalCodeOfName(input.value); if (c) sel.value = c; });
-    return { input, sel, box: el('div', { class: 'teamrow' }, el('label', {}, label, input), el('label', {}, tl('teamCountry'), sel)) };
+    return { input, sel, box: el('div', { class: 'teamrow' }, el('label', {}, label, input), el('div', { class: 'fld' }, el('span', { class: 'lbl' }, tl('teamCountry')), sel.node)) };
   };
   const H = mk(tl('homeTeam'), init.h, init.hc), A = mk(tl('awayTeam'), init.a, init.ac);
   const lg = el('input', { type: 'text', list: 'leaguelist', maxlength: '50', value: init.l || '', placeholder: tl('league'), 'aria-label': tl('league') });
@@ -727,8 +828,7 @@ function consentView() {
   const name = el('input', { type: 'text', maxlength: '60', autocomplete: 'name', 'aria-label': tl('fName'), placeholder: tl('fName') });
   const age = el('input', { type: 'number', inputmode: 'numeric', min: '18', max: '120', 'aria-label': tl('fAge'), placeholder: tl('fAge') });
   const gender = el('select', { 'aria-label': tl('fGender') }, Object.entries(GENDERS).map(([k, v]) => el('option', { value: k }, tl(v))));
-  const country = el('select', { 'aria-label': tl('fCountry') }, [el('option', { value: '' }, tl('pickCountry')),
-    ...sortedBy(COUNTRY_CODES).map((c) => el('option', { value: c }, `${flag(c)} ${countryName(c)}`))]);
+  const country = countryPicker({ codes: sortedBy(COUNTRY_CODES), label: tl('fCountry'), none: false });
   const c1 = el('input', { type: 'checkbox' }), c2 = el('input', { type: 'checkbox' });
   const warn = el('div', { class: 'note', style: 'display:none' });
   const btn = el('button', { onclick: async () => {
@@ -751,10 +851,10 @@ function consentView() {
     warn.style.display = bad || young ? '' : 'none'; warn.textContent = bad ? tl('blockedCountry') : young ? tl('under18') : '';
     btn.disabled = !!(bad || young);
   };
-  country.addEventListener('change', check); age.addEventListener('input', check);
+  country.hidden.addEventListener('change', check); age.addEventListener('input', check);
   return el('div', { class: 'card' }, el('h2', {}, '📝 ' + tl('consentTitle')), el('div', { class: 'mute' }, tl('consentIntro')),
     el('label', {}, tl('fName'), name), el('div', { class: 'row' }, el('label', {}, tl('fAge'), age), el('label', {}, tl('fGender'), gender)),
-    el('label', {}, tl('fCountry'), country), warn,
+    el('div', { class: 'fld' }, el('span', { class: 'lbl' }, tl('fCountry')), country.node), warn,
     el('h2', { style: 'margin-top:16px' }, '📜 ' + tl('letterTitle')),
     el('ol', { class: 'letter' }, T[lang].letter.map((x) => el('li', {}, x))),
     el('label', { class: 'opt chk block' }, c1, tl('chkCountry')), el('label', { class: 'opt chk block' }, c2, tl('chkRead')),
@@ -859,14 +959,21 @@ function snapshotForm() {
     items: list.map((c) => ({ type: c.type, tag: c.tagName, value: c.value, checked: c.checked })) };
 }
 function restoreForm(snap) {
+  restoring = true; try { restoreFormInner(snap); } finally { restoring = false; }
+}
+function restoreFormInner(snap) {
   if (!snap || snap.key !== [S.tab, lang, S.account, !!S.consent].join('|')) return;
   const list = formControls();
   if (list.length !== snap.items.length || list.some((c, i) => c.tagName !== snap.items[i].tag || c.type !== snap.items[i].type)) return;
   list.forEach((c, i) => { const v = snap.items[i]; if (c.type === 'checkbox' || c.type === 'radio') c.checked = v.checked; else if (c.value !== v.value) c.value = v.value; });
   if (snap.focus >= 0 && list[snap.focus]) { try { list[snap.focus].focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
-  list.forEach((c) => { c.dispatchEvent(new Event('input', { bubbles: true })); if (c.tagName === 'SELECT') c.dispatchEvent(new Event('change', { bubbles: true })); }); // re-run live checks (age, country)
+  list.forEach((c) => { c.dispatchEvent(new Event('input', { bubbles: true })); if (c.tagName === 'SELECT' || c.type === 'hidden') c.dispatchEvent(new Event('change', { bubbles: true })); }); // re-run live checks (age, country)
 }
-function render() { const snap = snapshotForm(); renderInner(); restoreForm(snap); }
+function render() {
+  const snap = snapshotForm(), keep = [...document.querySelectorAll('#view .letter')].map((x) => x.scrollTop);
+  renderInner(); restoreForm(snap);
+  document.querySelectorAll('#view .letter').forEach((x, i) => { if (keep[i]) x.scrollTop = keep[i]; }); // the long letter must not jump back to clause 1
+}
 
 init();
 </script>
