@@ -457,7 +457,7 @@ function adminView() {
     start.node, el('div', { class: 'row' }, el('label', {}, t('minStake'), min), el('label', {}, t('maxStake'), max)),
     el('label', { class: 'opt chk' }, nd, t('noDraw')), el('div', { class: 'mute' }, t('noDrawHelp')),
     el('div', { class: 'row' }, el('button', { disabled: S.busy, onclick: () => run(t('sending'), async () => {
-      const ts = start.ts(); if (!ts) throw new Error('kickoff');
+      const ts = start.ts(); if (!ts) throw new Error(tl('needKickoff')); if (ts <= now() + 120) throw new Error(tl('kickPast'));
       const info = encodeInfo(tf.get());
       const next = await S.pool.nextMatchId();
       const tx = await S.pool.createMatch(ts, 1, 0, parseAmount(min.value), parseAmount(max.value), false, nd.checked);
@@ -566,7 +566,7 @@ const T2 = {
     under18: 'You must be 18 or older to use this app.', blockedCountry: 'This app is not available in your country. You cannot sign this declaration.',
     signedOk: 'Signed. Welcome!', signedBy: 'Declaration signed', redo: 'Sign again',
     homeTeam: 'Team 1 (home)', awayTeam: 'Team 2 (away)', searchCountry: 'Search country…', noCountryFound: 'No country found.',
-    tzLabel: 'Time zone of the kickoff time you enter', tzSaved: 'Will be saved as', yourTime: 'Your device time zone', tehran: 'Tehran', closesIn: 'Predictions close in', minShort: 'min', thisPhone: 'This phone', kickPast: 'The kickoff time must be in the future.', league: 'Competition (optional)', teamCountry: 'Country / flag (optional)', noCountry: '— none —',
+    tzLabel: 'Time zone of the kickoff time you enter', tzSaved: 'Will be saved as', yourTime: 'Your device time zone', tehran: 'Tehran', closesIn: 'Predictions close in', minShort: 'min', thisPhone: 'This phone', kickPast: 'The kickoff time is already in the past. Choose a later time (check the time zone below the time).', needKickoff: 'Enter the kickoff time.', league: 'Competition (optional)', teamCountry: 'Country / flag (optional)', noCountry: '— none —',
     namesHelp: 'Type a team name or pick one from the list (all national teams have flags). Names are stored on the blockchain so every user sees them.',
     needTeams: 'Enter both team names.', saveNames: 'Save names', editNames: 'Edit names', namesSaved: 'Names saved.',
     claimAll: 'Claim everything', claimAllHelp: 'rewards and refunds in one transaction', nothingToClaim: 'Nothing to claim.',
@@ -601,7 +601,7 @@ const T2 = {
     under18: 'برای استفاده باید ۱۸ سال یا بیشتر داشته باشید.', blockedCountry: 'این برنامه در کشور شما در دسترس نیست و نمی‌توانید این اظهارنامه را امضا کنید.',
     signedOk: 'امضا شد. خوش آمدید!', signedBy: 'اظهارنامه امضا شده', redo: 'امضای دوباره',
     homeTeam: 'تیم اول', awayTeam: 'تیم دوم', searchCountry: 'جستجوی کشور…', noCountryFound: 'کشوری پیدا نشد.',
-    tzLabel: 'منطقهٔ زمانی ساعتی که وارد می‌کنید', tzSaved: 'ثبت می‌شود به‌صورت', yourTime: 'منطقهٔ زمانی دستگاه شما', tehran: 'تهران', closesIn: 'ثبت پیش‌بینی بسته می‌شود تا', minShort: 'دقیقه', thisPhone: 'همین گوشی', kickPast: 'زمان شروع باید در آینده باشد.', league: 'مسابقه / لیگ (اختیاری)', teamCountry: 'کشور / پرچم (اختیاری)', noCountry: '— بدون —',
+    tzLabel: 'منطقهٔ زمانی ساعتی که وارد می‌کنید', tzSaved: 'ثبت می‌شود به‌صورت', yourTime: 'منطقهٔ زمانی دستگاه شما', tehran: 'تهران', closesIn: 'ثبت پیش‌بینی بسته می‌شود تا', minShort: 'دقیقه', thisPhone: 'همین گوشی', kickPast: 'ساعت شروع گذشته است. ساعت بعدی انتخاب کنید (منطقهٔ زمانی زیر ساعت را هم بررسی کنید).', needKickoff: 'ساعت شروع را وارد کنید.', league: 'مسابقه / لیگ (اختیاری)', teamCountry: 'کشور / پرچم (اختیاری)', noCountry: '— بدون —',
     namesHelp: 'اسم تیم را بنویسید یا از فهرست انتخاب کنید (همهٔ تیم‌های ملی پرچم دارند). اسم‌ها روی بلاکچین ذخیره می‌شوند تا همهٔ کاربرها ببینند.',
     needTeams: 'نام هر دو تیم را وارد کنید.', saveNames: 'ذخیرهٔ نام‌ها', editNames: 'ویرایش نام‌ها', namesSaved: 'نام‌ها ذخیره شد.',
     claimAll: 'دریافت همه', claimAllHelp: 'جایزه‌ها و بازپرداخت‌ها در یک تراکنش', nothingToClaim: 'چیزی برای دریافت نیست.',
